@@ -1,0 +1,14 @@
+@echo off
+setlocal
+
+set SERVICE_NAME=MyService
+
+net session >nul 2>&1
+if not %errorlevel%==0 (
+    echo Administrator privileges are required.
+    exit /b 1
+)
+
+sc stop "%SERVICE_NAME%"
+sc delete "%SERVICE_NAME%"
+exit /b %errorlevel%

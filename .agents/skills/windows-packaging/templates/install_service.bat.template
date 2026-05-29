@@ -1,0 +1,23 @@
+@echo off
+setlocal
+
+set SERVICE_NAME=MyService
+set SERVICE_DISPLAY_NAME=My Service
+set SERVICE_EXE=%~dp0MyService.exe
+
+net session >nul 2>&1
+if not %errorlevel%==0 (
+    echo Administrator privileges are required.
+    exit /b 1
+)
+
+if not exist "%SERVICE_EXE%" (
+    echo Service executable not found: "%SERVICE_EXE%"
+    exit /b 1
+)
+
+sc create "%SERVICE_NAME%" binPath= "%SERVICE_EXE%" start= auto DisplayName= "%SERVICE_DISPLAY_NAME%"
+if not %errorlevel%==0 exit /b %errorlevel%
+
+sc start "%SERVICE_NAME%"
+exit /b %errorlevel%
